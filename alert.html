@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chennai Real-time Traffic Alerts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  /* Center the app in the browser */
+  body {
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* Mobile app frame */
+  .app-container {
+    width: 375px;       /* mobile width */
+    height: 812px;      /* mobile height */
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    position: relative;
+    background-color: #0f1323;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Scrollable content inside the app */
+  .app-scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* Glass effect cards */
+  .glass {
+    background: rgba(25, 51, 27, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .map-overlay {
+    background: radial-gradient(circle at center, transparent 0%, #102212 90%);
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <!-- App container -->
+  <div class="app-container">
+    <div class="app-scroll relative flex flex-col h-full">
+      <!-- Background Map Layer -->
+      <div class="absolute inset-0 z-0">
+        <div class="w-full h-full bg-center bg-no-repeat bg-cover opacity-40 grayscale contrast-125" 
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCDOPR7pV7aXh5DK_dIKYpIfnXCNyIUefmBM3TgV117F5mepObebPPI0ZlzRSwkyNGRavwJFJywqPq-zIpEL33xj07L_Bol2EMoYdDMDRyI3C5bjPJctfMQaNUia5u5Syn4Sf-58PzoVI63w4aZjDOBSgrqNd_ISmMJBNTVmfcY9prtmc0I7RZilO0QWHzeK7m1F6JlvdkVYHWqksVsmLlbqsUof0gY509v-7IEPv7kdCd1A9mHUPYcaMe6niIcbh9HXhB1I16srSTd");'>
+        </div>
+        <div class="absolute inset-0 map-overlay"></div>
+      </div>
+
+      <!-- Content Layer -->
+      <div class="relative z-10 flex flex-col h-full p-4">
+        <!-- TopAppBar -->
+        <div class="flex items-center justify-between pb-2">
+          <div class="text-primary flex items-center">
+            <span class="material-symbols-outlined text-[32px]">map</span>
+          </div>
+          <h2 class="text-white text-xl font-bold text-center flex-1">Traffic Alerts</h2>
+          <button class="flex cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-all p-2">
+            <span class="material-symbols-outlined text-[24px]">tune</span>
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex border-b border-white/10 gap-6 overflow-x-auto whitespace-nowrap my-3 pb-2 scrollbar-hide">
+          <a class="flex flex-col items-center justify-center border-b-3 border-b-primary text-white pb-2 pt-1" href="#">All Alerts</a>
+          <a class="flex flex-col items-center justify-center border-b-3 border-b-transparent text-white/50 pb-2 pt-1" href="#">Accidents</a>
+          <a class="flex flex-col items-center justify-center border-b-3 border-b-transparent text-white/50 pb-2 pt-1" href="#">Construction</a>
+          <a class="flex flex-col items-center justify-center border-b-3 border-b-transparent text-white/50 pb-2 pt-1" href="#">Weather</a>
+        </div>
+
+        <!-- Alerts -->
+        <div class="space-y-4">
+          <!-- High Severity -->
+          <div class="glass flex gap-4 rounded-xl p-4 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-severity-high shadow-[0_0_10px_#ff3131]"></div>
+            <div class="flex items-center justify-center rounded-lg bg-severity-high/20 text-severity-high shrink-0 w-12 h-12">
+              <span class="material-symbols-outlined text-[28px] fill-current">water_drop</span>
+            </div>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex justify-between items-start">
+                <p class="text-white text-base font-bold">Water Logging at T. Nagar</p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-severity-high px-2 py-0.5 rounded bg-severity-high/10 border border-severity-high/20">Critical</span>
+              </div>
+              <p class="text-white/60 text-sm">Heavy rains causing flooding near Usman Road flyover. Avoid area.</p>
+              <div class="flex items-center gap-3 mt-2 text-xs">
+                <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[16px]">near_me</span>1.2 km away</span>
+                <span class="flex items-center gap-1 text-white/40"><span class="material-symbols-outlined text-[16px]">schedule</span>5 mins ago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medium Severity -->
+          <div class="glass flex gap-4 rounded-xl p-4 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-severity-medium shadow-[0_0_10px_#ffbd03]"></div>
+            <div class="flex items-center justify-center rounded-lg bg-severity-medium/20 text-severity-medium shrink-0 w-12 h-12">
+              <span class="material-symbols-outlined text-[28px] fill-current">minor_crash</span>
+            </div>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex justify-between items-start">
+                <p class="text-white text-base font-bold">Accident on Mount Road</p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-severity-medium px-2 py-0.5 rounded bg-severity-medium/10 border border-severity-medium/20">Moderate</span>
+              </div>
+              <p class="text-white/60 text-sm">Minor collision near Thousand Lights Metro. Slow moving traffic.</p>
+              <div class="flex items-center gap-3 mt-2 text-xs">
+                <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[16px]">near_me</span>3.5 km away</span>
+                <span class="flex items-center gap-1 text-white/40"><span class="material-symbols-outlined text-[16px]">schedule</span>12 mins ago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Severity -->
+          <div class="glass flex gap-4 rounded-xl p-4 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-severity-info shadow-[0_0_10px_#2bee3b]"></div>
+            <div class="flex items-center justify-center rounded-lg bg-severity-info/20 text-severity-info shrink-0 w-12 h-12">
+              <span class="material-symbols-outlined text-[28px] fill-current">construction</span>
+            </div>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex justify-between items-start">
+                <p class="text-white text-base font-bold">Roadwork at OMR</p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-severity-info px-2 py-0.5 rounded bg-severity-info/10 border border-severity-info/20">Planned</span>
+              </div>
+              <p class="text-white/60 text-sm">Metro construction lane diversion near Sholinganallur junction.</p>
+              <div class="flex items-center gap-3 mt-2 text-xs">
+                <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[16px]">near_me</span>8.1 km away</span>
+                <span class="flex items-center gap-1 text-white/40"><span class="material-symbols-outlined text-[16px]">schedule</span>45 mins ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="flex justify-between items-center p-4 mt-4 bg-black/30 rounded-t-2xl sticky bottom-0">
+          <button class="flex flex-col items-center gap-1 text-white/40"><span class="material-symbols-outlined text-[26px]">explore</span>Explore</button>
+          <button class="flex flex-col items-center gap-1 text-primary"><span class="material-symbols-outlined text-[26px]">notifications</span>Alerts</button>
+          <a href="arrival.html" class="flex flex-col items-center justify-center -mt-10 w-14 h-14 rounded-full bg-primary text-background-dark shadow-lg">
+  <span class="material-symbols-outlined text-[30px] font-bold">directions_car</span>
+</a>
+
+          <button class="flex flex-col items-center gap-1 text-white/40"><span class="material-symbols-outlined text-[26px]">route</span>Routes</button>
+          <button class="flex flex-col items-center gap-1 text-white/40"><span class="material-symbols-outlined text-[26px]">person</span>Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

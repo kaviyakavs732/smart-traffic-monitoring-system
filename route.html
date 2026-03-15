@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chennai Smart Traffic Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#607AFB", "background-light": "#f5f6f8", "background-dark": "#0f1323"}, fontFamily: {display: "Space Grotesk"}, borderRadius: {DEFAULT: "0.5rem", lg: "1rem", xl: "1.5rem", full: "9999px"}}}};</script>
+<style type="text/tailwindcss">
+        .glass {
+            background: rgba(25, 51, 27, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(43, 238, 59, 0.4);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white flex justify-center">
+
+<div class="relative flex min-h-screen w-full max-w-[430px] flex-col overflow-hidden">
+
+<div class="absolute inset-0 z-0">
+<div class="h-full w-full bg-cover bg-center" data-alt="Dark stylized map of Chennai city streets at night" data-location="Chennai, India" style='background-image: linear-gradient(rgba(16, 34, 18, 0.4), rgba(16, 34, 18, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRAZDzgrX3-3vt9QsbXySrZ4F8uww33jyxucFeJd9hUx6FVW5rT2zmzhTty90zlJxyFK4iWpTQ4UMXX2U7WYjCSgF0cOdh5bEuQ9UOLNbCVBZ1yBijU6t2kTEWs-_4kOycEqLIpYUvjyPNSrbHU2aGG9zLxbzbXJAhKGHh4OaI3fw3TWmX5dwfGay4LCP9IDN_j2U-8EU5B9675NFfCdwHv1XZPfNs45kjlBrkh1Jdx0lEvWrlptIIKikQHkOZ3Euwvy-i36SIXTrM");'>
+</div>
+<div class="absolute top-1/2 left-1/3 text-primary animate-pulse">
+<span class="material-symbols-outlined text-4xl">location_on</span>
+</div>
+<div class="absolute top-[40%] right-[25%] text-blue-400">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<div class="glass px-4 py-2 rounded-full">
+<h2 class="text-white text-sm font-bold leading-tight tracking-[-0.015em] text-center text-nowrap">Chennai Smart Traffic</h2>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex size-12 cursor-pointer items-center justify-center rounded-full glass text-white">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+<div class="relative z-20 px-4 mt-2">
+<div class="glass rounded-xl p-4 flex flex-col gap-3 shadow-2xl">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3 bg-white/5 rounded-lg border border-white/10 px-3 py-1">
+  <span class="material-symbols-outlined text-primary text-sm">radio_button_checked</span>
+  <input
+    id="startInput"
+    class="bg-transparent border-none text-white focus:ring-0 placeholder:text-white/40 text-sm w-full font-medium"
+    placeholder="Start Location"
+    type="text"
+    value="Ripon Building, Chennai"
+  />
+</div>
+
+<div class="flex items-center gap-3 bg-white/5 rounded-lg border border-white/10 px-3 py-1">
+  <span class="material-symbols-outlined text-red-500 text-sm">location_on</span>
+  <input
+    id="endInput"
+    class="bg-transparent border-none text-white focus:ring-0 placeholder:text-white/40 text-sm w-full font-medium"
+    placeholder="End Location"
+    type="text"
+    value="Marina Beach"
+  />
+</div>
+<div>
+<button id="findRouteBtn"
+  onclick="findOptimalRoute()"
+  class="flex w-full flex-col items-center justify-center rounded-lg min-h-[56px] bg-primary text-background-dark neon-glow">
+
+
+  <span id="btnText" class="flex items-center gap-2 font-bold text-base">
+    <span class="material-symbols-outlined">directions</span>
+    Find Optimal Route
+  </span>
+
+</button>
+</div>
+</div>
+<div class="relative z-10 flex flex-1 items-center justify-end px-4 flex-col pb-4">
+  <div id="map" style="height: 260px; width: 100%; border-radius: 12px; margin-top: 12px;"></div>
+
+
+<div class="flex flex-col gap-2 ml-auto mb-4">
+<button class="flex size-10 items-center justify-center rounded-lg glass text-white shadow-lg">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-lg glass text-white shadow-lg">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="mt-2 flex size-10 items-center justify-center rounded-lg glass text-primary shadow-lg">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+</div>
+<div class="relative z-20 pb-4">
+<div class="flex overflow-x-auto hide-scrollbar px-4 gap-3">
+<div class="glass flex flex-col justify-between p-4 rounded-xl min-w-[140px] flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary text-xl">route</span>
+</div>
+<div>
+<p class="text-white/60 text-xs font-medium uppercase tracking-wider">
+  Distance
+</p>
+<p id="distanceText" class="text-white text-xl font-bold">
+  --
+</p>
+
+</div>
+</div>
+<div class="glass flex flex-col justify-between p-4 rounded-xl min-w-[140px] flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary text-xl">schedule</span>
+</div>
+<div>
+  <p class="text-white/60 text-xs font-medium uppercase tracking-wider">
+  Estimated Time
+</p>
+<p id="timeText" class="text-white text-xl font-bold">
+  --
+</p>
+
+</div>
+</div>
+<div class="glass flex flex-col justify-between p-4 rounded-xl min-w-[160px] flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-yellow-400 text-xl">speed</span>
+<span class="text-[10px] bg-yellow-400/20 text-yellow-400 px-2 py-0.5 rounded-full font-bold">MODERATE</span>
+</div>
+<div>
+<p class="text-white/60 text-xs font-medium uppercase tracking-wider mb-2">Traffic Density</p>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-yellow-400 h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-20 px-4 mb-4">
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-sm font-bold tracking-wide uppercase text-white/80">Recent Trips</h3>
+<button class="text-xs font-semibold text-primary hover:text-primary/80 transition-colors uppercase tracking-widest">View All</button>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-3 pb-2">
+<div class="glass min-w-[240px] p-4 rounded-xl flex items-center gap-4">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-primary">alt_route</span>
+</div>
+<div class="flex flex-col gap-0.5 overflow-hidden">
+<p class="text-sm font-bold text-white truncate">Adyar to Egmore</p>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold text-primary neon-glow-text">18 mins</span>
+<span class="text-[11px] text-white/40">•</span>
+<span class="text-[11px] font-bold text-blue-400">8.2 km</span>
+</div>
+</div>
+</div>
+<div class="glass min-w-[240px] p-4 rounded-xl flex items-center gap-4">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<div class="flex flex-col gap-0.5 overflow-hidden">
+<p class="text-sm font-bold text-white truncate">T.Nagar to Velachery</p>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold text-primary">22 mins</span>
+<span class="text-[11px] text-white/40">•</span>
+<span class="text-[11px] font-bold text-blue-400">10.5 km</span>
+</div>
+</div>
+</div>
+<div class="glass min-w-[240px] p-4 rounded-xl flex items-center gap-4">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-primary">map</span>
+</div>
+<div class="flex flex-col gap-0.5 overflow-hidden">
+<p class="text-sm font-bold text-white truncate">Anna Nagar to OMR</p>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold text-primary">45 mins</span>
+<span class="text-[11px] text-white/40">•</span>
+<span class="text-[11px] font-bold text-blue-400">18.4 km</span>
+</div>
+</div>
+</div>
+</div>
+</div><div class="relative z-20 glass border-t border-white/5 h-16 flex items-center justify-around px-6">
+
+  <span class="material-symbols-outlined text-primary">explore</span>
+
+  <span class="material-symbols-outlined text-white/40">dashboard</span>
+
+  <button onclick="goToAlertPage()" class="flex flex-col items-center gap-0.5 text-yellow-400">
+    <span class="material-symbols-outlined">warning</span>
+    <span class="text-[10px] font-bold">Alert</span>
+  </button>
+
+  <span class="material-symbols-outlined text-white/40">history</span>
+
+  <span class="material-symbols-outlined text-white/40">settings</span>
+
+</div>
+
+</div><!-- Hamburger Menu -->
+<div id="menuBox"
+  class="hidden absolute top-16 left-4 z-50 glass rounded-xl w-40 p-2 shadow-xl">
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+  // Initialize map
+  const map = L.map('map').setView([13.0827, 80.2707], 13);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+
+let routeLine;
+
+async function findOptimalRoute() {
+
+  const start = document.getElementById("startInput").value;
+  const end = document.getElementById("endInput").value;
+
+  const response = await fetch("http://127.0.0.1:5000/route", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ start, end })
+  });
+
+  const data = await response.json();   // 🔴 IMPORTANT LINE
+
+  // ✅ ADD THESE LINES BELOW THIS
+  const route = data.routes[0];
+
+  const distanceKm = (route.distance / 1000).toFixed(2);
+  const timeMin = (route.duration / 60).toFixed(1);
+
+  document.getElementById("distanceText").innerText = distanceKm + " km";
+  document.getElementById("timeText").innerText = timeMin + " mins";
+
+  // map drawing code
+  const coords = route.geometry.coordinates;
+  const latlngs = coords.map(c => [c[1], c[0]]);
+
+  if (routeLine) {
+    map.removeLayer(routeLine);
+  }
+
+  routeLine = L.polyline(latlngs, { weight: 5 }).addTo(map);
+  map.fitBounds(routeLine.getBounds());
+}
+</script>
+<script>
+function goToAlertPage() {
+    window.location.href = "alert.html";
+  }
+</script>
+
+</body>
+</html>

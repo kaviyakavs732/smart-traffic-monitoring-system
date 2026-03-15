@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Traffic Chennai - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#607AFB", "background-light": "#f5f6f8", "background-dark": "#0f1323"}, fontFamily: {display: "Space Grotesk"}, borderRadius: {DEFAULT: "0.5rem", lg: "1rem", xl: "1.5rem", full: "9999px"}}}};</script>
+<style type="text/tailwindcss">
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-shadow {
+            box-shadow: 0 0 20px rgba(43, 238, 59, 0.4);
+        }
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .safe-area-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+<div class="max-w-[430px] mx-auto min-h-screen flex flex-col relative overflow-hidden bg-background-light dark:bg-background-dark">
+<header class="relative pt-12 pb-8 px-6 overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-10 dark:opacity-20 pointer-events-none">
+<img alt="Chennai Skyline" class="w-full h-full object-cover" data-alt="Stylized skyline silhouette of Chennai city landmarks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJzRASuNqJ3NH4tUAqFarAilr0E1nqRKY_LUymm1I75w5uv4c754mxs0wr5wmVAL0ohunGOSpBbsl07ppMEWDZqM14M96YBheHbJFgDgtwYcQeshgdxQ0GrkNjxPwptou6Ipup8XZulhl3FmEpWhpbsHKd-JIt6dWOBnX1IYORDQRvrjNfVzXTrrhikU3XN3R-dxlRB87Z_OGNWy2m1h1vt2vLxZr80fjGjS5ojMxLjpBqd_IYNcyy6KTdAewyrU4RnxI4F1d57Ly7"/>
+</div>
+<div class="relative z-10 flex justify-between items-start">
+<div>
+<p class="text-sm font-medium opacity-70">Good Morning,</p>
+<h1 class="text-3xl font-bold">Kaviya</h1>
+</div>
+<button class="bg-primary/20 p-3 rounded-full border border-primary/50 shadow-[0_0_15px_rgba(43,238,59,0.2)] active:scale-95 transition-all">
+<span class="material-icons-round text-primary text-2xl">notifications_active</span>
+</button>
+</div>
+<div class="relative z-10 mt-6 flex items-center space-x-2 text-sm opacity-80">
+<span class="material-icons-round text-primary text-lg">wb_sunny</span>
+<span>32°C • Partly Cloudy in Chennai</span>
+</div>
+</header>
+<main class="px-6 space-y-8 flex-grow pb-32">
+<section class="glass-card rounded-xl p-5 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<div class="flex items-center space-x-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary">Live Data</span>
+</div>
+</div>
+<h2 class="text-lg font-semibold mb-4">Current Traffic Status</h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
+<span class="material-icons-round text-orange-500">trending_up</span>
+</div>
+<div>
+<p class="text-sm font-medium">OMR (IT Corridor)</p>
+<p class="text-xs opacity-60">Heavy congestion near Sholinganallur</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-orange-500 font-bold">+18 min</p>
+<p class="text-[10px] opacity-50">Slow moving</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+<span class="material-icons-round text-primary">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-medium">T. Nagar</p>
+<p class="text-xs opacity-60">Smooth flow on North Usman Road</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold">Normal</p>
+<p class="text-[10px] opacity-50">Clear path</p>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-white/5">
+<a href="route.html">
+  <button class="w-full py-4 bg-primary text-background-dark font-bold rounded-full flex items-center justify-center space-x-2 neon-shadow hover:scale-[1.02] active:scale-95 transition-all">
+    <span class="material-icons-round">map</span>
+    <span>View Real-time Map</span>
+  </button>
+</a>
+</div>
+</section>
+<section>
+<h3 class="text-xs font-bold uppercase tracking-widest opacity-50 mb-4 ml-1">Quick Navigation</h3>
+<div class="flex justify-between items-center px-1">
+<div class="flex flex-col items-center space-y-2">
+<button class="w-16 h-16 rounded-full glass-card border-primary/40 border-2 flex items-center justify-center text-primary group active:scale-95 transition-transform">
+<span class="material-icons-round text-2xl">work</span>
+</button>
+<span class="text-xs font-medium">Work</span>
+</div>
+<div class="flex flex-col items-center space-y-2">
+<button class="w-16 h-16 rounded-full glass-card border-white/10 border-2 flex items-center justify-center group active:scale-95 transition-transform">
+<span class="material-icons-round text-2xl opacity-80">home</span>
+</button>
+<span class="text-xs font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center space-y-2">
+<button class="w-16 h-16 rounded-full glass-card border-white/10 border-2 flex items-center justify-center group active:scale-95 transition-transform">
+<span class="material-icons-round text-2xl opacity-80">stars</span>
+</button>
+<span class="text-xs font-medium">Saved</span>
+</div>
+<div class="flex flex-col items-center space-y-2">
+<button class="w-16 h-16 rounded-full glass-card border-white/10 border-2 flex items-center justify-center group active:scale-95 transition-transform">
+<span class="material-icons-round text-2xl opacity-80">add</span>
+</button>
+<span class="text-xs font-medium">New</span>
+</div>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-end mb-4 px-1">
+<h3 class="text-xs font-bold uppercase tracking-widest opacity-50">Live Traffic News</h3>
+<button class="flex items-center space-x-1 text-primary group">
+<span class="text-xs font-bold uppercase tracking-wider group-hover:underline">See All</span>
+<span class="material-icons-round text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="flex space-x-4 overflow-x-auto pb-4 -mx-6 px-6">
+<div class="min-w-[280px] glass-card rounded-xl p-4 flex space-x-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img alt="Road construction" class="w-full h-full object-cover" data-alt="Close up of orange road construction cones on asphalt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVnDwoMRKzvEE4GpJTGe8LNFD4wQGPKrqeQYnP-rZhqrKypUL1ealhAmG1yE9ArlulA9LpNj0l8G5DyDde3xPKVX16pHseGHY5YbIq2rYWUCHb_AKui27j-B1JifyTHTaFd0ikSd9N1j-CQ3VMInOBPuMV-d-mJBCPAHAXmP7VNmMgkc7hyjv1cbwwJH-AcYK0YQo1BEZJtDaeOD-TOwVQHE68sQ_fm77QFfcpo-FRmJ8kVQGCn23VmCrXneRwM3-YqtZ16arXT1Zy"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="text-[10px] font-bold text-red-500 uppercase">Alert</span>
+<p class="text-xs font-semibold leading-tight">Metro construction at Mount Road. Lane closure active.</p>
+<p class="text-[10px] opacity-40 mt-1">2 mins ago</p>
+</div>
+</div>
+<div class="min-w-[280px] glass-card rounded-xl p-4 flex space-x-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img alt="Rainy road" class="w-full h-full object-cover" data-alt="Wet city street reflecting traffic lights at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJq4Z8iESQPv10ZpkvzBOxu4whGOlDLbeMLmGNd7ufwKObpHxEOaNZyfO9-Or3_vu9bS4QQ-ZWc5PeBbHYfgotzMgz8J7AKJd1hfRPvDqVWM-2W-SIDQsv3pCM63fDo-TcqD8wNVNnSV7POqaSeWh12lz_Sw3xogQIMIi6FdQeilIaRxxV0BwptUIs2HdTgDpDoqCNpW29H727MWoiJIysaQVh55z0vW9AVXkTQPU8up3TsSllvmfAMp0Wv9Li8MU7rXHTa9OaHrtK"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="text-[10px] font-bold text-blue-400 uppercase">Weather</span>
+<p class="text-xs font-semibold leading-tight">Expected showers in Adyar. Roads may be slippery.</p>
+<p class="text-[10px] opacity-40 mt-1">15 mins ago</p>
+</div>
+</div>
+</div>
+</section>
+<section class="glass-card bg-primary/10 border-primary/20 rounded-xl p-5 mb-8">
+<div class="flex items-center space-x-3 mb-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-icons-round text-background-dark text-sm">auto_awesome</span>
+</div>
+<h3 class="text-sm font-bold">Smart Route Tip</h3>
+</div>
+<p class="text-xs opacity-80 leading-relaxed">
+                    Based on your routine, taking the <span class="font-bold text-primary">Beach Road</span> instead of Mount Road will save you <span class="font-bold">12 minutes</span> today.
+                </p>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto z-50 px-6 pb-8 pointer-events-none">
+<div class="glass-card rounded-full p-2 flex justify-between items-center shadow-[0_15px_40px_rgba(0,0,0,0.5)] pointer-events-auto bg-black/40 backdrop-blur-2xl border-white/10">
+<button class="w-14 h-14 rounded-full bg-primary text-background-dark flex flex-col items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-icons-round">home</span>
+<span class="text-[8px] font-bold uppercase">Home</span>
+</button>
+<button class="w-14 h-14 rounded-full flex flex-col items-center justify-center text-primary group active:scale-95 transition-all">
+<span class="material-icons-round text-2xl group-hover:scale-110">explore</span>
+<span class="text-[8px] font-bold uppercase opacity-80">Explore</span>
+</button>
+<button class="w-14 h-14 rounded-full flex flex-col items-center justify-center opacity-40 hover:opacity-100 transition-opacity">
+<span class="material-icons-round">analytics</span>
+<span class="text-[8px] font-bold uppercase">Stats</span>
+</button>
+<button class="w-14 h-14 rounded-full flex flex-col items-center justify-center opacity-40 hover:opacity-100 transition-opacity">
+<span class="material-icons-round">person</span>
+<span class="text-[8px] font-bold uppercase">Profile</span>
+</button>
+</div>
+</nav>
+<div class="absolute -bottom-20 -left-20 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute top-1/2 -right-20 w-48 h-48 bg-primary/5 rounded-full blur-[80px] pointer-events-none"></div>
+</div>
+</body></html>
